@@ -1,92 +1,89 @@
 # Macro & Financial Markets Terminal
 
-Python-based research terminal designed to centralise macroeconomic information, market data, central-bank publications, financial news and research tools within a single interface.
+A browser-based research terminal built with FastAPI to centralise macroeconomic monitoring, central-bank communication, financial news and market analytics in one local interface.
 
-This project is part of a broader research workflow focused on macroeconomic analysis, central-bank monitoring, FX markets and quantitative financial research.
+## Proof at a glance
 
-## Objective
+| Component | Implemented scope |
+|---|---:|
+| Central banks monitored | 8 |
+| Financial-news feeds | 11 |
+| API routes | 25+ |
+| Live transport | WebSocket feed |
+| Background workers | 4 supervised workers |
+| Persistence | SQLite history |
 
-The objective of this project is to build a unified research environment for financial markets analysis.
+## What it does
 
-The terminal is designed to help structure and monitor information from multiple sources, including:
-
-- central-bank publications;
-- macroeconomic calendars;
-- financial news;
-- market data;
-- historical events;
-- internal research notes;
-- quantitative analysis modules.
-
-The project is developed for research and educational purposes. It does not provide trading signals or investment advice.
-
-## Main features
-
-Current and planned modules include:
-
-- central-bank publication monitoring;
-- macroeconomic calendar tracking;
-- financial news aggregation;
-- market data visualisation;
-- structured event logging;
-- historical data storage;
-- market brief generation;
-- research workflow centralisation.
+- consolidates central-bank releases and financial-news feeds;
+- exposes research data through a FastAPI routing layer;
+- streams live updates to the browser through WebSockets;
+- runs supervised workers for news, central banks, the economic calendar and IBKR data;
+- persists historical observations in SQLite;
+- provides health checks for paths, workers and database state;
+- supports optional API-key or HTTP Basic authentication.
 
 ## Architecture
 
-The project follows a modular structure built around several components:
+```mermaid
+flowchart LR
+    S[Central banks / RSS / calendar / IBKR] --> W[4 supervised workers]
+    W --> D[(SQLite + local data)]
+    D --> A[FastAPI routes]
+    A --> U[Browser terminal]
+    W --> X[WebSocket updates]
+    X --> U
+```
 
-- data collectors for external sources;
-- background workers for monitoring and scheduled tasks;
-- analysis components for processing and classification;
-- a database layer for storing historical information;
-- a web interface for displaying market and macroeconomic information.
+## Quick start
 
-This architecture is intended to make the system easier to extend as new data sources, dashboards and research tools are added.
+### Requirements
 
-## Technologies
+- Python 3.10 or later
+- Optional: Trader Workstation or IB Gateway for the IBKR module
 
-Core technologies used or planned in this project:
+```bash
+git clone https://github.com/KenaelMartini/macro-financial-markets-terminal.git
+cd macro-financial-markets-terminal
+python -m venv .venv
+```
 
-- Python
-- FastAPI
-- SQLite
-- HTML / CSS / JavaScript
-- Requests
-- BeautifulSoup
-- pandas
-- APIs and web scraping
+Activate the environment:
 
-## Research areas covered
+```bash
+# Windows
+.venv\Scripts\activate
 
-The terminal is designed around the following research areas:
+# macOS / Linux
+source .venv/bin/activate
+```
 
-- monetary policy;
-- central-bank communication;
-- inflation and labour-market data;
-- economic growth indicators;
-- FX markets;
-- cross-asset relationships;
-- macroeconomic event monitoring;
-- quantitative market analysis.
+Install the dependencies and start the terminal:
 
-## Current status
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
 
-The project is under active development. The current focus is on building a stable technical foundation, improving data collection, organising the interface and documenting the research workflow.
+Then open `http://127.0.0.1:8800`.
 
-Future improvements may include:
+## Repository map
 
-- cleaner dashboard views;
-- stronger database structure;
-- improved source reliability;
-- broader macroeconomic coverage;
-- better historical event comparison;
-- portfolio and backtesting modules;
-- automated report generation.
+```text
+app.py                  FastAPI application and worker startup
+routes.py               HTTP and WebSocket routing layer
+config.py               Paths, refresh intervals and authentication settings
+workers/                Supervision of recurring background jobs
+scrapers/               News, calendar, central-bank and market-data collectors
+storage/                SQLite persistence
+analysis/               Research and analytics helpers
+templates/ + static/    Browser interface
+```
+
+## Status and limitations
+
+This is an independent research and engineering project, not a production trading platform. Some modules depend on locally configured data paths, external sources or an active IBKR session. Source availability and market-data quality can affect outputs.
 
 ## Disclaimer
 
-This repository is developed for independent research and educational purposes only.
-
-Nothing in this project constitutes financial advice, investment recommendation, portfolio management or a regulated financial service.
+For educational and independent research purposes only. Nothing in this repository constitutes financial advice, an investment recommendation or a regulated financial service.
