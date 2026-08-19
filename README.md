@@ -80,6 +80,10 @@ analysis/               Research and analytics helpers
 templates/ + static/    Browser interface
 ```
 
+## Development approach
+
+This project was developed through an AI-assisted workflow. I directed the functional scope and system requirements, iteratively evaluated and integrated generated code, and remained responsible for source selection, architecture, testing, reliability checks and final implementation.
+
 ## Status and limitations
 
 This is an independent research and engineering project, not a production trading platform. Some modules depend on locally configured data paths, external sources or an active IBKR session. Source availability and market-data quality can affect outputs.
